@@ -6,6 +6,7 @@
 
 | Version | Responsible | Date       | Description            |
 |---------|-------------|------------|------------------------|
+| 1.1     | TBS         | 2026/12/20 | Fixes: person rule, introduction scope, lists, tables, missing images; link to master's thesis guide |
 | 1.0     | TBS         | 2026/05/04 | Update                 |
 | 0.6.2   | TBS         | 2023/08/23 | Update                 |
 | 0.6.1   | TBS         | 2017/06/22 | Update                 |
@@ -17,6 +18,8 @@
 ## 1. Recommended Structure
 
 This document is not intended as a template for an end‑of‑studies report (for engineering schools), but rather as an outline and a set of recommendations that the student engineer can follow to better structure their report according to their project’s specificities.
+
+For a research master's thesis (state of the art, method, experiments, results and discussion), see the companion document [Recommendations for a Master's Thesis Report](master-thesis-report-guidelines.md).
 
 ### 1.1. Dedications
 
@@ -50,6 +53,7 @@ A brief description containing the following elements:
 - Work performed (what has been done)
 - An abstract describes what **has been** done, not what must be done. It is not an introduction, therefore it is not general but very specific to your project. An abstract should not exceed 100 words. It must also include the system’s key concepts and technologies.
 - Limit keywords to 5 or 6 at most, ordered from most general to most technical.
+- For a research master's thesis, the abstract is longer (one paragraph of 200–250 words, with numbered results): see the [master's thesis guide](master-thesis-report-guidelines.md), rule R-40.
 
 | Disposition                |                                             |
 |----------------------------|---------------------------------------------|
@@ -60,10 +64,10 @@ A brief description containing the following elements:
 - Same ideas as the French abstract, written in English.
 - Avoid word‑for‑word translation.
 
-| Disposition                                                                       |     |
-|-----------------------------------------------------------------------------------|-----|
+| Disposition                                                                       |                                             |
+|-----------------------------------------------------------------------------------|---------------------------------------------|
 | Without numbering                                                                 | Orphan page (separate page, no page number) |
-| May appear on the same page as the French abstract                                |     |
+| May appear on the same page as the French abstract                                |                                             |
 
 ### 1.5. Abstract (Arabic)
 
@@ -84,18 +88,20 @@ A brief description containing the following elements:
 - No numbering in the title.
 - Use the standard automatic format.
 
-### 1.7. Lists of Illustrations (Figures, Tables, Abbreviations)
+### 1.7. Lists of Figures and Tables
 
 - Essential for an engineering report.
 - List of figures: number, caption, page.
 - List of tables: number, caption, page.
-- List of abbreviations: sorted alphabetically (very useful for technical acronyms).
+- The captions in the lists must match the captions in the text word for word.
 - No numbering in the title.
 - Use the standard automatic format.
 
-### 1.8. List of Tables
+### 1.8. List of Abbreviations and Symbols
 
-Use the standard automatic format.
+- List of abbreviations: sorted alphabetically (very useful for technical acronyms). Each abbreviation is also defined at its first use in the text.
+- List of symbols (if the report contains equations): symbol, meaning, unit. A symbol keeps one meaning throughout the report.
+- No numbering in the title.
 
 ### 1.9. General Introduction
 
@@ -110,8 +116,9 @@ This is where you set the scene. It must answer three questions: Why? (Context),
 - Avoid overly broad introductions.
 - Possibly introduce the company (1 page max).
 - Avoid including company logos.
+- State the objective of the project in one or two sentences, without detailing the solution.
 - End by outlining the rest: the report plan (Chapter 1 focuses on …)
-- Does not contain what will be done, nor the problem statement, but rather the context/framework of the project.
+- The detailed general concepts and the problem statement are not part of this 1–2 page introduction: they open the first chapter (sections 1.9.2 and 1.9.3 below).
 
 | Disposition                                                  |                                                     |
 |--------------------------------------------------------------|-----------------------------------------------------|
@@ -119,6 +126,8 @@ This is where you set the scene. It must answer three questions: Why? (Context),
 | If a title is mentioned, it could be “General Introduction” or “Preamble” |                                                     |
 
 #### 1.9.2. General Concepts
+
+Sections 1.9.2 and 1.9.3 form the beginning of the first chapter (project context), after the General Introduction.
 
 - Go into more detail on the general concepts of the project.
 - Present technologies in a broad sense. This refers to technologies related to the subject, not the implementation technologies. For example, if the subject is authentication, discuss Identity Provider Systems (IPS) without naming specific products. If the subject is purely DevOps, you may discuss Cloud and its close relationship with DevOps. In short, remain general while covering important technical concepts so the reader can follow your dissertation.
@@ -225,7 +234,7 @@ Define each actor that can interact with the solution. Specify the types of acto
 
 Start with the general use‑case diagram (in terms of overall functionalities) that includes all actors and all functions as seen by each actor.
 
-![General Use Case Diagram](use-case-diagram-template.png)
+> *Example figure (to be added to the repository): general use-case diagram.*
 
 - The global diagram can quickly become unreadable, so simplify it.
 - **Include and Extend relationships** – do not overuse them.
@@ -236,7 +245,7 @@ Start with the general use‑case diagram (in terms of overall functionalities) 
 
 Define the use case. Draw a detailed use‑case diagram for this functionality. Also add a sequence diagram (or any other dynamic diagram) to explain the system dynamics. This often includes three elements: the primary actor, the system, and the external (passive) actors.
 
-![Detailed Use Case Diagram](img_65026139078a4.png)
+> *Example figure (to be added to the repository): detailed use-case diagram.*
 
 ##### Textual Description
 
@@ -258,13 +267,11 @@ An explanatory description of the use case.
 | Description            | This use case describes the steps necessary to use the system. It is a necessary step for all subsequent use cases.                                                                                                                                                                                                                                                   |
 | Preconditions          | The application is installed on the mobile device.                                                                                                                                                                                                                                                                                                                     |
 | Postconditions         | Once the application is launched, the operator is prompted to enter their login and password, then presses “Enter”.                                                                                                                                                                                                                                                    |
-| Nominal Scenario       | 1- The operator launches the application.<br>2- He enters his login.<br>3- He enters his password.<br>4- He presses the “Connect” button.                                                                                                                                                                                                                              |
-| Alternative Scenario 1 | When the user uses the application more than once on the same terminal, he may not enter his login (step 2) because it is already filled (but remains modifiable) – the system remembers the last login used.                                                                                                                                                          |
+| Nominal Scenario       | 1- The operator launches the application.<br>2- The operator enters their login.<br>3- The operator enters their password.<br>4- The operator presses the “Connect” button.                                                                                                                                                                                             |
+| Alternative Scenario 1 | When the operator uses the application more than once on the same terminal, they may skip entering the login (step 2) because it is already filled (but remains modifiable) – the system remembers the last login used.                                                                                                                                                 |
 | Alternative Scenario 2 | The user may press “Enter” instead of clicking the button (step 4).                                                                                                                                                                                                                                                                                                    |
 | Exception Scenario     | If the login or password is incorrect, the system rejects the authentication with a message “login or password incorrect”. No blocking system is provided if authentication fails several times in a row.                                                                                                                                                              |
-| Integrity Constraints  | **Data**     | **Type**       | **Null** | **Details**                  |  
-|                        | login       | alphanumeric | yes      | case‑sensitive, length 3‑20  |
-|                        | password    | alphanumeric | yes      | case‑sensitive, length 3‑20  |
+| Integrity Constraints  | `login`: alphanumeric, nullable: yes, case‑sensitive, length 3‑20<br>`password`: alphanumeric, nullable: yes, case‑sensitive, length 3‑20                                                                                                                                                                                                                                |
 | Logical Constraints    | The login and password must correspond to an existing user in the system.<br>The login and password are not taken from SAGE but from a local configuration.                                                                                                                                                                                                           |
 | Visual Constraints     | Password entry is not visible.                                                                                                                                                                                                                                                                                                                                         |
 | Special Specifications | This page is the default page when any security problem occurs.                                                                                                                                                                                                                                                                                                        |
@@ -290,7 +297,7 @@ This is the solution itself.
 
 Example:
 
-![Physical Architecture](archi-physique.png)
+> *Example figure (to be added to the repository): physical architecture (deployment diagram).*
 
 #### 1.13.2. Logical Architecture
 
@@ -318,7 +325,7 @@ An application module is a part of the application described by:
 
 Example:
 
-![Logical Architecture](archi-logique.png)
+> *Example figure (to be added to the repository): logical architecture (package diagram).*
 
 #### 1.13.3. Module 1
 
@@ -329,7 +336,7 @@ Example:
 - Note that a class diagram can also represent presentation resource files (e.g., XHTML) even if they are not classes. In that case, add the stereotype `<<view>>` on the associated class.
 - The class diagram would also show navigability from one screen to another.
 
-![Presentation Classes](presentation-classes.png)
+> *Example figure (to be added to the repository): presentation-layer class diagram.*
 
 ##### Business (Processing) Model
 
@@ -337,7 +344,7 @@ Example:
 - Pure logic: This layer should be ideally agnostic of the database and the interface. This is where algorithms, calculations, and business rules reside.
 - Stereotypes: Use `<<Service>>` or `<<Manager>>` to clarify the role of classes.
 
-![Business Classes](service-classes.png)
+> *Example figure (to be added to the repository): business-layer class diagram.*
 
 ##### Data Model
 
@@ -346,7 +353,7 @@ Example:
 - Entities vs Tables: An entity class diagram (UML) is not a relational schema (MCD/MLD). It shows objects, inheritance, and collections, not primary/foreign keys (except in special cases).
 - JPA/Entity Framework case: If the framework does the work, do not reinvent the diagram. However, it is interesting to show how entities are annotated or configured.
 
-![Model Classes](model-classes.png)
+> *Example figure (to be added to the repository): data-model class diagram.*
 
 #### 1.13.4. Module N
 
@@ -464,10 +471,9 @@ Use the standard format.
 - Avoid long sentences.
 - Avoid orphan sentences.
 - A paragraph should have at least 2 sentences.
-- Never use the impersonal “one” (or “on” in French). Avoid “I” and “we”. Use passive forms; otherwise use “I” when emphasising personal work, and “we” when emphasising group work.
-- Avoid superfluous spacing.
+- Person: use the passive voice by default (“the work was done…”). Use “I” only to emphasise your own work or contribution, and “we” only for work done as a group. Never use the impersonal “one” (or “on” in French). Follow the school's rule if it specifies otherwise.
+- Separate paragraphs consistently (one style for the whole report) and avoid superfluous spacing.
 - Never put source code in the report. At most, put it in an appendix and reference it in the body text.
-- “I” vs “We”: Use the modest “we” or the impersonal form, avoiding “I”, unless the school specifies otherwise; otherwise use the passive voice (“the work was done…”).
 - To keep the report fluent and “understandable even without diagrams”:
     - Guided reading method: “Figure X presents the logical architecture. It distinguishes three main layers. The first, located at the top, manages …”
 - Justification of choices: Do not simply say “We use MVC”. Explain why (e.g., “The MVC pattern was chosen to separate business logic from the mobile and web interface, facilitating maintenance”).
@@ -488,7 +494,7 @@ The volume of chapters must be homogeneous/balanced. If a chapter becomes too sh
 - If text is reused with modifications, you must also add the reference [X].
 - NEVER PLAGIARISE a report or any other document. If it is a quote, put it in quotes and add a reference to the author.
 - All references in the reference list must be used in the report.
-- Wikipedia is not a reference. Reference sources are documents and reports whose author is not anonymous and is recognised for their expertise in the field.
+- Wikipedia is not a reference. Reference sources are documents and reports whose author is not anonymous and is recognised for their expertise in the field. Acceptable sources include:
 - Official documentation (e.g., Oracle documentation for Java, RFC specifications).
 - White papers and technical books (e.g., books from O’Reilly, Packt, or Dunod).
 - Research articles (e.g., IEEE Xplore, Google Scholar) – highly valuable for a future engineer‑researcher.
